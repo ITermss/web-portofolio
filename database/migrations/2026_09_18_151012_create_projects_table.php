@@ -15,8 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('judul');
             $table->text('deskripsi');
-            $table->string('teknologi');
-            $table->string('link')->nullable();
             $table->timestamps();
         });
     }
