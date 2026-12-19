@@ -91,7 +91,7 @@ docker compose up -d --build
 ```
 
 Setelah container berjalan:
-- Aplikasi dapat diakses di `http://localhost:8000`.
+- Aplikasi dapat diakses di `http://localhost:8080`.
 - Service `app` otomatis menjalankan `php artisan migrate --force`.
 - Service `queue` otomatis menjalankan `php artisan queue:work --sleep=3 --tries=2`.
 - Untuk mengisi data awal pada container Docker:
