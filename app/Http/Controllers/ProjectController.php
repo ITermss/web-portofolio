@@ -8,6 +8,7 @@ use App\Models\ProjectImage;
 use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -88,11 +89,23 @@ class ProjectController extends Controller
         ));
     }
 
+    private function cachedCollection(string $key, string $modelClass, callable $resolver): Collection
+    {
+        $items = Cache::remember($key, 3600, $resolver);
+
+        if (! $items instanceof Collection || ($items->isNotEmpty() && ! $items->first() instanceof $modelClass)) {
+            Cache::forget($key);
+            $items = Cache::remember($key, 3600, $resolver);
+        }
+
+        return $items;
+    }
+
     public function create()
     {
         return view('projects.create', [
-            'categories'   => Cache::remember('portfolio.categories', 3600, fn () => Category::orderBy('name')->get()),
-            'skills'       => Cache::remember('portfolio.skills', 3600, fn () => Skill::orderBy('name')->get()),
+            'categories'   => $this->cachedCollection('portfolio.categories', Category::class, fn () => Category::orderBy('name')->get()),
+            'skills'       => $this->cachedCollection('portfolio.skills', Skill::class, fn () => Skill::orderBy('name')->get()),
             'technologies' => Technology::orderBy('name')->get(),
         ]);
     }
@@ -155,8 +168,8 @@ class ProjectController extends Controller
         $project->load('images', 'skills', 'technologies');
         return view('projects.edit', [
             'project'      => $project,
-            'categories'   => Cache::remember('portfolio.categories', 3600, fn () => Category::orderBy('name')->get()),
-            'skills'       => Cache::remember('portfolio.skills', 3600, fn () => Skill::orderBy('name')->get()),
+            'categories'   => $this->cachedCollection('portfolio.categories', Category::class, fn () => Category::orderBy('name')->get()),
+            'skills'       => $this->cachedCollection('portfolio.skills', Skill::class, fn () => Skill::orderBy('name')->get()),
             'technologies' => Technology::orderBy('name')->get(),
         ]);
     }
