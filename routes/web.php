@@ -30,9 +30,6 @@ Route::get('/portfolio', [PortfolioController::class, 'projects'])
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])
     ->name('portfolio.show');
 
-Route::get('/projects/{slug}', [ProjectController::class, 'publicShow'])
-    ->name('projects.public-show');
-
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
@@ -99,5 +96,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 });
+
+Route::get('/projects/{slug}', [ProjectController::class, 'publicShow'])
+    ->name('projects.public-show');
 
 require __DIR__.'/auth.php';

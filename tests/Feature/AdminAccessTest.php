@@ -60,5 +60,13 @@ class AdminAccessTest extends TestCase
         $this->actingAs($user)
             ->get('/projects')
             ->assertStatus(200);
+
+        $this->actingAs($user)
+            ->get('/projects/create')
+            ->assertStatus(200);
+
+        $this->actingAs($user)
+            ->get('/projects/trash')
+            ->assertStatus(200);
     }
 }
