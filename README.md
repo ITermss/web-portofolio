@@ -132,7 +132,7 @@ erDiagram
     project_images {
         bigint id PK
         bigint project_id FK
-        string image_path
+        string image
         string caption
         int sort_order
     }
@@ -170,15 +170,18 @@ erDiagram
     }
     experiences {
         bigint id PK
-        string company
+        string title
+        string type
         string role
         string period
     }
 
     categories ||--o{ projects : "has many"
     projects ||--o{ project_images : "has many"
-    projects }o--o{ skills : "belongs to many"
-    projects }o--o{ technologies : "belongs to many"
+    projects ||--o{ project_skill : "has many"
+    skills ||--o{ project_skill : "has many"
+    projects ||--o{ project_technology : "has many"
+    technologies ||--o{ project_technology : "has many"
 ```
 
 ---
